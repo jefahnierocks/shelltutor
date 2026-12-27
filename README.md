@@ -4,34 +4,35 @@ category: reference
 component: project-overview
 status: active
 version: 0.2.0
-last_updated: 2026-11-09
+last_updated: 2026-12-27
 tags: [shell, bash, tutor, education, unix, posix]
 priority: high
 ---
 
 # shelltutor
 
-`shelltutor` is a course in **working in a Unix shell**, delivered as a single
-bash script. Its five-stage core hands off to `vimtutor`; stand-alone modules (`./shelltutor shells`, `./shelltutor env`) cover a topic on its
-own, need nothing passed and save nothing. The core teaches the small set of shell concepts a learner needs
-before sitting down to `vimtutor`: where am I, how do paths work, how do
-I create and edit files safely, how do commands and pipes combine, and
-how do I tell when I'm at the shell prompt versus inside a full-screen
-program like Vim.
+A hands-on first course in the Unix shell, in a single script. It takes someone who has
+never used a terminal to the point where they can open `vimtutor` without panic. Expect
+about 45 to 60 minutes.
 
-The course is structured as **five mastery-gated stages**. Each stage
-closes with a gate: three recall questions (all three must be correct)
-plus one practical task that the script verifies on the filesystem and,
-for Stages 1, 2 and 4, against the commands you actually ran. **Passing
-means passing** — unlimited retries, no time pressure, no skip; a repeated
-miss earns a hint and then a worked example, never a free pass. About 45–60
-minutes for a motivated learner.
+```bash
+git clone https://github.com/jefahnierocks/shelltutor.git
+cd shelltutor
+./shelltutor
+```
 
-The tutor is intentionally **user-agnostic**: it does not assume a
-particular operator name, home layout, distro, hostname, prompt theme,
-or pre-existing shell setup. Its design target is a clean Linux or macOS
-terminal with no prerequisite configuration. The full Phase 2 manual
-walkthrough on both platform families remains pending; see `STATUS.md`.
+It runs on Linux or macOS with the Bash that's already there. There's nothing to install,
+and it never asks for administrator rights.
+
+You learn by typing real commands in a practice shell. Each of the five stages ends with
+three questions and one task, and the script checks the task by looking at the files you
+made. You can try as often as you like. If you keep missing something you get a hint, then
+a worked example, but never a free pass. If you already know the basics, `./shelltutor 3`
+starts at stage 3.
+
+**Where it stands:** version 0.2.0, not yet a formal release. Scripted learners complete all
+five stages in automated runs. Full walkthroughs by people on both Linux and macOS are still
+to be done; [STATUS.md](STATUS.md) has the details.
 
 ## Stages
 
@@ -45,47 +46,6 @@ walkthrough on both platform families remains pending; see `STATUS.md`.
 
 The full curriculum spec, learning goals, and gate definitions live in
 `ROADMAP.md` Phase 3.
-
-## Current Shape
-
-```text
-shelltutor/
-├── README.md         # This file
-├── AGENTS.md         # Operating contract for coding agents
-├── CLAUDE.md         # Claude Code pointer to AGENTS.md
-├── CONTRIBUTING.md   # Change discipline + Quality Gates
-├── STATUS.md         # Current truth, posture, deferrals
-├── ROADMAP.md        # Phase sequence; Phase 3 carries the curriculum spec
-├── LICENSE           # MIT License
-├── project.yaml      # Specification 1 project/workstation declaration
-├── shelltutor        # The tutor itself (single bash script, executable)
-├── Makefile          # Local quality gates and optional lesson-flow / sim targets
-├── scripts/          # Static checkers, smoke test, and optional PTY harness (scripts/sim)
-├── tests/            # Declaration-check regression tests (make verify)
-├── vendor/           # Vendored Specification 1 release, byte-exact
-├── docs/
-│   ├── contracts.md  # De-facto interface contracts (CLI, exit codes, layout)
-│   ├── design-description.md        # Formal design baseline (four lenses, glossary, tensions)
-│   ├── direction-decisions-2026-11.md  # Directive: decisions D1–D8, Phases A–D, module standard
-│   ├── design-direction-2026-11.md  # Superseded record of the operator's stated direction
-│   ├── walkthrough-notes-template.md   # Phase A observer sheet (one sitting per copy)
-│   ├── walkthrough-notes-sim-template.md  # Synthetic sitting telemetry (AI-played personas)
-│   ├── sim-personas/                   # Learner personas and the sitting protocol (WP-19)
-│   ├── workplan/     # Current cycle plan: decisions + worker-executable packages
-│   ├── audit/        # Audit-spec authority package + reference docs
-│   └── audit/references/  # Curriculum reference: shell-research.md
-├── .github/          # Hosted workflows: verify (gate), sim-evidence (non-gating Linux transcripts)
-├── .claude/          # Claude Code agentic context (settings.json)
-├── profile/          # Dated project-profile snapshots
-├── audit/            # Dated audit-cycle artifacts
-├── .editorconfig
-└── .gitignore
-```
-
-The interface contracts (CLI arguments, practice-subshell exit codes,
-sandbox file layout, environment variables read at startup) live in
-`docs/contracts.md`. Read that before adding a flag, changing an exit
-code, or relocating a sandbox file.
 
 ## Run
 
@@ -163,22 +123,55 @@ check  verify a gate task (only at a gate)
 - Bundle into a package manager or framework. The tutor is one file
   on purpose.
 
-## Provenance
+## Repository layout
 
-The initial script was imported from prior-art at
-`fedora-top:~/Projects/shelltutor/shelltutor` (commit `136f6a3`,
-2026-05-17). The prior-art repo carried user-specific framing
-(`WYN OPS` accent comments and a sibling `wyn-setup/` installer); the
-user-specific surface is intentionally not carried forward into this
-repository (commit `e6257aa`, 2026-05-21).
+```text
+shelltutor/
+├── README.md         # This file
+├── AGENTS.md         # Operating contract for coding agents
+├── CLAUDE.md         # Claude Code pointer to AGENTS.md
+├── CONTRIBUTING.md   # Change discipline + Quality Gates
+├── STATUS.md         # Current truth, posture, deferrals
+├── ROADMAP.md        # Phase sequence; Phase 3 carries the curriculum spec
+├── LICENSE           # MIT License
+├── project.yaml      # Specification 1 project/workstation declaration
+├── shelltutor        # The tutor itself (single bash script, executable)
+├── Makefile          # Local quality gates and optional lesson-flow / sim targets
+├── scripts/          # Static checkers, smoke test, and optional PTY harness (scripts/sim)
+├── tests/            # Declaration-check regression tests (make verify)
+├── vendor/           # Vendored Specification 1 release, byte-exact
+├── docs/
+│   ├── contracts.md  # De-facto interface contracts (CLI, exit codes, layout)
+│   ├── design-description.md        # Formal design baseline (four lenses, glossary, tensions)
+│   ├── direction-decisions-2026-11.md  # Directive: decisions D1–D8, Phases A–D, module standard
+│   ├── design-direction-2026-11.md  # Superseded record of the operator's stated direction
+│   ├── walkthrough-notes-template.md   # Phase A observer sheet (one sitting per copy)
+│   ├── walkthrough-notes-sim-template.md  # Synthetic sitting telemetry (AI-played personas)
+│   ├── sim-personas/                   # Learner personas and the sitting protocol (WP-19)
+│   ├── workplan/     # Current cycle plan: decisions + worker-executable packages
+│   ├── audit/        # Audit-spec authority package + reference docs
+│   └── audit/references/  # Curriculum reference: shell-research.md
+├── .github/          # Hosted workflows: verify (gate), sim-evidence (non-gating Linux transcripts)
+├── .claude/          # Claude Code agentic context (settings.json)
+├── profile/          # Dated project-profile snapshots
+├── audit/            # Dated audit-cycle artifacts
+├── .editorconfig
+└── .gitignore
+```
 
-The curriculum redesign that produced the current five-stage structure
-is recorded in `ROADMAP.md` Phase 3 and tracks the operator-supplied
-reference at `docs/audit/references/shell-research.md`. The first
-project profile and first audit cycle (snapshot 2026-05-21) live under
-`profile/2026-05-21/` and `audit/2026-05-21/`.
+The interface contracts (CLI arguments, practice-subshell exit codes,
+sandbox file layout, environment variables read at startup) live in
+`docs/contracts.md`. Read that before adding a flag, changing an exit
+code, or relocating a sandbox file.
 
-## License Posture
+## Background
+
+The five-stage structure comes from a redesign recorded in `ROADMAP.md` Phase 3, based on
+the notes in `docs/audit/references/shell-research.md`. The project has also been through
+several rounds of the [Agentic Architecture Audit](https://github.com/verlyn13/agentic-architecture-audit);
+the dated results are under `audit/`.
+
+## License
 
 `shelltutor` is released under the MIT License (SPDX id `MIT`), chosen on
 2026-11-07 (`docs/license-decision.md`). The full text, with the copyright
